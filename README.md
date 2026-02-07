@@ -1,36 +1,142 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Squib AI 🤖✨
 
-## Getting Started
+A premium AI-powered assistant built with Next.js, featuring intelligent conversations, document generation, presentation creation, and RAG-based document Q&A.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16.1.6-black?style=flat-square&logo=next.js)
+![React](https://img.shields.io/badge/React-19.2.3-blue?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)
+![Prisma](https://img.shields.io/badge/Prisma-5.22.0-2D3748?style=flat-square&logo=prisma)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+- **🗨️ AI Chat** - Intelligent conversations powered by Google Gemini with chat history persistence
+- **📊 Presentations** - Generate professional slide outlines with visual preview
+- **📄 Documents** - Create reports, notes, summaries, and outlines
+- **🧠 AI Pod** - Upload documents (PDF, DOCX, XLSX, TXT) and ask questions using RAG
+
+## 🛠️ Tech Stack
+
+- **Frontend**: Next.js 16, React 19, TypeScript
+- **Styling**: Tailwind CSS 4, Framer Motion
+- **Database**: Prisma with SQLite (dev) / PostgreSQL (prod)
+- **AI**: Google Gemini API
+- **State**: Zustand
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+- Google Gemini API key ([Get one here](https://aistudio.google.com/apikey))
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/squib-ai.git
+   cd squib-ai
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   
+   Edit `.env.local` and add your Gemini API key:
+   ```env
+   GOOGLE_GEMINI_API_KEY="your-api-key-here"
+   DATABASE_URL="file:./dev.db"
+   ```
+
+4. **Initialize the database**
+   ```bash
+   npm run db:push
+   ```
+
+5. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+6. **Open [http://localhost:3000](http://localhost:3000)**
+
+## 📁 Project Structure
+
+```
+squib-ai/
+├── src/
+│   ├── app/                 # Next.js App Router pages
+│   │   ├── api/            # API routes
+│   │   ├── chat/           # Chat page
+│   │   ├── presentations/  # Presentations page
+│   │   ├── documents/      # Documents page
+│   │   ├── ai-pod/         # AI Pod page
+│   │   └── settings/       # Settings page
+│   ├── components/         # React components
+│   │   ├── ui/            # Reusable UI components
+│   │   ├── layout/        # Layout components
+│   │   ├── chat/          # Chat-specific components
+│   │   ├── generators/    # Document/Presentation generators
+│   │   └── ai-pod/        # AI Pod components
+│   └── lib/               # Utilities and services
+│       ├── services/      # Database service layer
+│       ├── db.ts          # Prisma client
+│       ├── gemini.ts      # Gemini AI integration
+│       └── store.ts       # Zustand store
+├── prisma/
+│   └── schema.prisma      # Database schema
+└── public/                # Static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔧 Available Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run db:push` | Push schema to database |
+| `npm run db:studio` | Open Prisma Studio |
+| `npm run db:generate` | Generate Prisma Client |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🎨 Features Overview
 
-## Learn More
+### Chat Interface
+- Real-time streaming responses
+- Chat history with session management
+- Suggestion buttons for quick prompts
 
-To learn more about Next.js, take a look at the following resources:
+### AI Pod (Document Q&A)
+- Upload multiple documents
+- Automatic text extraction and chunking
+- Context-aware responses based on uploaded content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Generators
+- **Presentations**: Create slide outlines with visual preview
+- **Documents**: Generate reports, notes, summaries, outlines
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📝 Environment Variables
 
-## Deploy on Vercel
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `GOOGLE_GEMINI_API_KEY` | Your Gemini API key | Yes |
+| `DATABASE_URL` | Database connection string | Yes |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🤝 Contributing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+Built with ❤️ using Next.js and Google Gemini

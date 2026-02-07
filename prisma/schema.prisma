@@ -1,0 +1,173 @@
+// Prisma Schema for Squib AI
+// Supports SQLite for local dev and PostgreSQL for production
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// User Management
+// ============================================
+
+model User {
+  id        String   @id @default(uuid())
+  name      String?
+  email     String   @unique
+  avatarUrl String?  @map("avatar_url")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  chatSessions ChatSession[]
+  aiPodFiles   AIPodFile[]
+  generations  Generation[]
+  settings     UserSettings?
+
+  @@map("users")
+}
+
+// ============================================
+// User Settings & Preferences
+// ============================================
+
+model UserSettings {
+  id              String  @id @default(uuid())
+  userId          String  @unique @map("user_id")
+  theme           String  @default("dark") // dark | light | system
+  fontSize        String  @default("medium") @map("font_size") // small | medium | large
+  animationsEnabled Boolean @default(true) @map("animations_enabled")
+  soundEnabled    Boolean @default(false) @map("sound_enabled")
+  
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+// ============================================
+// Chat Sessions & Messages
+// ============================================
+
+model ChatSession {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  mode      String   @default("chat") // chat | presentation | document | aipod
+  title     String   @default("New Chat")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@index([userId])
+  @@index([mode])
+  @@map("chat_sessions")
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  sessionId String   @map("session_id")
+  role      String   // user | assistant | system
+  content   String   // Text content (use TEXT for long messages)
+  metadata  String?  // JSON string for additional data
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relations
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@map("messages")
+}
+
+// ============================================
+// AI Pod - File Storage & Document Processing
+// ============================================
+
+model AIPodFile {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  filename    String
+  fileType    String   @map("file_type") // pdf | docx | xlsx | txt
+  fileSize    Int      @map("file_size")
+  mimeType    String?  @map("mime_type")
+  status      String   @default("processing") // processing | ready | error
+  errorMessage String? @map("error_message")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user   User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chunks AIPodChunk[]
+
+  @@index([userId])
+  @@index([status])
+  @@map("ai_pod_files")
+}
+
+model AIPodChunk {
+  id         String   @id @default(uuid())
+  fileId     String   @map("file_id")
+  content    String   // Extracted text content
+  chunkIndex Int      @map("chunk_index")
+  embedding  String?  // JSON array of embeddings (vector)
+  tokenCount Int?     @map("token_count")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  // Relations
+  file AIPodFile @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  @@index([fileId])
+  @@index([chunkIndex])
+  @@map("ai_pod_chunks")
+}
+
+// ============================================
+// Generations - Documents & Presentations
+// ============================================
+
+model Generation {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  type        String   // ppt | doc | summary | notes | report | outline
+  title       String?
+  inputPrompt String   @map("input_prompt")
+  output      String   // Generated content (JSON for presentations, text for docs)
+  metadata    String?  // Additional generation parameters (JSON)
+  status      String   @default("completed") // pending | completed | error
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([type])
+  @@map("generations")
+}
+
+// ============================================
+// AI Pod Sessions (for managing active sessions)
+// ============================================
+
+model AIPodSession {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  title     String   @default("AI Pod Session")
+  isActive  Boolean  @default(true) @map("is_active")
+  fileIds   String   @default("[]") @map("file_ids") // JSON array of file IDs
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@map("ai_pod_sessions")
+}
