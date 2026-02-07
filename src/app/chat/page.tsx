@@ -1,6 +1,6 @@
 'use client';
 
-// Chat page with history sidebar
+// Chat page with history sidebar - Cyber-Minimalist Design
 import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PanelLeftClose, PanelLeft } from 'lucide-react';
@@ -85,8 +85,8 @@ export default function ChatPage() {
               className={cn(
                 "absolute left-3 top-3 z-20",
                 "flex h-9 w-9 items-center justify-center rounded-xl",
-                "bg-slate-800/60 text-slate-400 hover:text-white",
-                "transition-colors hover:bg-slate-700/60"
+                "bg-white/[0.04] border border-white/[0.08] text-neutral-500 hover:text-white",
+                "transition-colors hover:bg-white/[0.08]"
               )}
             >
               <PanelLeft className="h-5 w-5" />
@@ -107,8 +107,8 @@ export default function ChatPage() {
               className={cn(
                 "absolute left-3 top-3 z-20",
                 "flex h-9 w-9 items-center justify-center rounded-xl",
-                "bg-slate-800/40 text-slate-400 hover:text-white",
-                "transition-all hover:bg-slate-700/60",
+                "bg-white/[0.04] border border-white/[0.08] text-neutral-500 hover:text-white",
+                "transition-all hover:bg-white/[0.08]",
                 "opacity-0 group-hover:opacity-100"
               )}
             >

@@ -1,18 +1,17 @@
 ﻿'use client';
 
-// Home page with hero dashboard and sidebar navigation
-import { HeroDashboard } from '@/components/dashboard';
-import { CursorTracker } from '@/components/ui';
-import { Sidebar } from '@/components/layout';
+/**
+ * Home Page - Cyber-Minimalist Dashboard
+ * Bento Grid layout with glassmorphism 2.0
+ */
+
+import { CyberDashboard } from '@/components/dashboard';
+import { MainLayout } from '@/components/layout';
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen bg-[#020617]">
-      <CursorTracker />
-      <Sidebar />
-      <div className="ml-16">
-        <HeroDashboard />
-      </div>
-    </main>
+    <MainLayout>
+      <CyberDashboard />
+    </MainLayout>
   );
 }

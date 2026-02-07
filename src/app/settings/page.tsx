@@ -1,6 +1,6 @@
 'use client';
 
-// Settings page
+// Settings page - Cyber-Minimalist Design
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
@@ -48,11 +48,11 @@ export default function SettingsPage() {
           initial="hidden"
           animate="visible"
         >
-          <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-500 to-slate-600">
+          <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-neutral-700 to-neutral-800">
             <Settings className="h-7 w-7 text-white" />
           </div>
           <h1 className="mb-2 text-3xl font-bold text-white">Settings</h1>
-          <p className="text-slate-400">
+          <p className="text-neutral-400">
             Customize your Squib AI experience
           </p>
         </motion.div>
@@ -74,7 +74,7 @@ export default function SettingsPage() {
               
               {/* Theme selector */}
               <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium text-slate-300">
+                <label className="mb-2 block text-sm font-medium text-neutral-300">
                   Theme
                 </label>
                 <div className="flex gap-2">
@@ -85,7 +85,7 @@ export default function SettingsPage() {
                       className={`flex flex-1 items-center justify-center gap-2 rounded-lg border p-3 transition-all ${
                         theme === option.id
                           ? 'border-cyan-500 bg-cyan-500/10 text-white'
-                          : 'border-white/10 text-slate-400 hover:border-white/20 hover:bg-white/5'
+                          : 'border-white/[0.08] text-neutral-400 hover:border-white/[0.15] hover:bg-white/[0.04]'
                       }`}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
@@ -102,7 +102,7 @@ export default function SettingsPage() {
               
               {/* Font size */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-300">
+                <label className="mb-2 block text-sm font-medium text-neutral-300">
                   <Type className="mr-2 inline h-4 w-4" />
                   Font Size
                 </label>
@@ -114,7 +114,7 @@ export default function SettingsPage() {
                       className={`flex-1 rounded-lg border p-3 text-center transition-all ${option.size} ${
                         fontSize === option.id
                           ? 'border-cyan-500 bg-cyan-500/10 text-white'
-                          : 'border-white/10 text-slate-400 hover:border-white/20 hover:bg-white/5'
+                          : 'border-white/[0.08] text-neutral-400 hover:border-white/[0.15] hover:bg-white/[0.04]'
                       }`}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
@@ -139,14 +139,14 @@ export default function SettingsPage() {
               <div className="mb-4 flex items-center justify-between">
                 <div>
                   <div className="font-medium text-white">Animations</div>
-                  <div className="text-sm text-slate-400">
+                  <div className="text-sm text-neutral-400">
                     Enable smooth UI animations
                   </div>
                 </div>
                 <motion.button
                   onClick={() => setAnimations(!animations)}
                   className={`relative h-7 w-12 rounded-full transition-colors ${
-                    animations ? 'bg-cyan-500' : 'bg-slate-700'
+                    animations ? 'bg-cyan-500' : 'bg-neutral-700'
                   }`}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -165,14 +165,14 @@ export default function SettingsPage() {
                     <Volume2 className="h-4 w-4" />
                     Sound Effects
                   </div>
-                  <div className="text-sm text-slate-400">
+                  <div className="text-sm text-neutral-400">
                     Play sounds for notifications
                   </div>
                 </div>
                 <motion.button
                   onClick={() => setSoundEffects(!soundEffects)}
                   className={`relative h-7 w-12 rounded-full transition-colors ${
-                    soundEffects ? 'bg-cyan-500' : 'bg-slate-700'
+                    soundEffects ? 'bg-cyan-500' : 'bg-neutral-700'
                   }`}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -194,15 +194,15 @@ export default function SettingsPage() {
                 <h2 className="text-lg font-semibold text-white">API Configuration</h2>
               </div>
               
-              <div className="rounded-lg bg-slate-900/50 p-4">
-                <div className="mb-2 text-sm font-medium text-slate-300">
+              <div className="rounded-lg bg-white/[0.02] border border-white/[0.06] p-4">
+                <div className="mb-2 text-sm font-medium text-neutral-300">
                   Google Gemini API
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="h-2 w-2 rounded-full bg-green-400" />
-                  <span className="text-sm text-green-400">Connected</span>
+                  <div className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-sm text-emerald-400">Connected</span>
                 </div>
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-neutral-500">
                   API key is configured via environment variables
                 </p>
               </div>
@@ -212,12 +212,12 @@ export default function SettingsPage() {
           {/* About */}
           <motion.div variants={staggerItemVariants}>
             <GlassCard className="text-center">
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 shadow-lg shadow-cyan-500/20">
                 <Sparkles className="h-6 w-6 text-white" />
               </div>
               <h3 className="mb-1 text-lg font-semibold text-white">Squib AI</h3>
-              <p className="mb-2 text-sm text-slate-400">Version 1.0.0</p>
-              <p className="text-xs text-slate-500">
+              <p className="mb-2 text-sm text-neutral-400">Version 1.0.0</p>
+              <p className="text-xs text-neutral-500">
                 Powered by Google Gemini AI
               </p>
             </GlassCard>

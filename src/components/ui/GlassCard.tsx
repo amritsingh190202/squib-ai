@@ -1,6 +1,6 @@
 'use client';
 
-// Glassmorphic card component with hover effects
+// Glassmorphic card component - Cyber-Minimalist Design System
 import { ReactNode } from 'react';
 import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -16,9 +16,9 @@ interface GlassCardProps extends HTMLMotionProps<'div'> {
 }
 
 const glowColors = {
-  cyan: 'hover:shadow-[0_0_30px_rgba(6,182,212,0.2)]',
-  violet: 'hover:shadow-[0_0_30px_rgba(139,92,246,0.2)]',
-  blue: 'hover:shadow-[0_0_30px_rgba(59,130,246,0.2)]',
+  cyan: 'hover:shadow-[0_0_40px_rgba(6,182,212,0.15)]',
+  violet: 'hover:shadow-[0_0_40px_rgba(124,58,237,0.15)]',
+  blue: 'hover:shadow-[0_0_40px_rgba(59,130,246,0.15)]',
 };
 
 const paddingSizes = {
@@ -40,10 +40,14 @@ export function GlassCard({
   return (
     <motion.div
       className={cn(
-        'rounded-xl border border-white/10 bg-slate-900/40 backdrop-blur-xl',
+        // Glassmorphism 2.0
+        'rounded-xl backdrop-blur-xl',
+        'bg-white/[0.02] border border-white/[0.08]',
+        // Top highlight
+        'border-t-white/[0.15]',
         paddingSizes[padding],
         glowOnHover && glowColors[glowColor],
-        interactive && 'cursor-pointer transition-shadow duration-300',
+        interactive && 'cursor-pointer transition-all duration-300',
         className
       )}
       variants={interactive ? scaleVariants : undefined}
@@ -71,7 +75,9 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-xl border border-white/10 bg-slate-900/40 backdrop-blur-xl',
+        'rounded-xl backdrop-blur-xl',
+        'bg-white/[0.02] border border-white/[0.08]',
+        'border-t-white/[0.15]',
         paddingSizes[padding],
         className
       )}
